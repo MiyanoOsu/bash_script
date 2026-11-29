@@ -1,0 +1,8 @@
+#!/bin/sh
+if xset q | grep -q "DPMS is Enabled"; then
+    xset s off -dpms
+    echo "Screensaver & DPMS: OFF"
+else
+    xset s on +dpms
+    echo "Screensaver & DPMS: ON"
+fi
