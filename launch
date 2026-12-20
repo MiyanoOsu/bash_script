@@ -1,0 +1,18 @@
+#!/bin/sh
+
+MC_DIR="game"
+VERSION="26.4.1"
+USERNAME=""
+RAM="4G"
+
+JAVA_BIN="java"
+VER_DIR="$MC_DIR/versions/$VERSION"
+LWJGL_NATIVES="$VER_DIR/natives/lwjgl/3.4.3+4/x64"
+CP=$(find "$MC_DIR/libraries" -name '*.jar' | paste -sd: -):"$VER_DIR/$VERSION.jar"
+
+exec "$JAVA_BIN" -Xmx"$RAM" -Djava.library.path="$VER_DIR/natives" \
+-Dorg.lwjgl.librarypath="$LWJGL_NATIVES" \
+-cp "$CP" net.minecraft.client.main.Main \
+--username "$USERNAME" --version "$VERSION" \
+--gameDir "$MC_DIR" --assetsDir "$MC_DIR/assets" --assetIndex "36" \
+--uuid "00000000-0000-0000-0000-000000000000" --accessToken "0" --userType "ely"
